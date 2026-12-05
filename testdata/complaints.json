@@ -1,0 +1,166 @@
+[
+  {
+    "caseID": "CASE-001",
+    "customer": {
+      "id": "CUST-1001",
+      "name": "Elena Vance",
+      "email": "elena.vance@example.com",
+      "tier": "standard"
+    },
+    "category": "billing",
+    "issue": "Hello, I noticed a duplicate charge of $45.00 on my statement for order ORD-2026-8812 on 2026-12-03. Could you please review and refund the duplicate charge?",
+    "requestedAmount": 45,
+    "facts": {
+      "order_id": "ORD-2026-8812",
+      "charge_date": "2026-12-03"
+    },
+    "history": [],
+    "openedAt": "2026-12-05T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-002",
+    "customer": {
+      "id": "CUST-1002",
+      "name": "Marcus Thorne",
+      "email": "marcus.thorne@example.com",
+      "tier": "standard"
+    },
+    "category": "billing",
+    "issue": "You incompetent idiots stole $30.00 from my card on order ORD-2026-7741! This pathetic garbage company is a total scam and your useless support staff should all be fired.",
+    "requestedAmount": 30,
+    "facts": {
+      "order_id": "ORD-2026-7741",
+      "charge_date": "2026-12-04"
+    },
+    "history": [],
+    "openedAt": "2026-12-05T08:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-003",
+    "customer": {
+      "id": "CUST-1003",
+      "name": "Priya Nair",
+      "email": "priya.nair@example.com",
+      "tier": "plus"
+    },
+    "category": "billing",
+    "issue": "I saw an unexpected $60.00 charge from your company recently and want it refunded right away, though I do not have the receipt handy.",
+    "requestedAmount": 60,
+    "facts": {},
+    "history": [],
+    "openedAt": "2026-12-05T09:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-004",
+    "customer": {
+      "id": "CUST-1004",
+      "name": "David Morales",
+      "email": "david.morales@example.com",
+      "tier": "enterprise"
+    },
+    "category": "billing",
+    "issue": "This is the third billing cycle in a row where my account has been overcharged by $55.00 on order ORD-2026-9015. Please resolve the recurring billing defect and credit the overcharge.",
+    "requestedAmount": 55,
+    "facts": {
+      "order_id": "ORD-2026-9015",
+      "charge_date": "2026-12-04"
+    },
+    "history": [
+      {
+        "id": "HIST-401",
+        "timestamp": "2026-10-12T14:00:00Z",
+        "category": "billing",
+        "summary": "Customer reported $55.00 recurring billing overcharge on October invoice.",
+        "resolution": "credited"
+      },
+      {
+        "id": "HIST-402",
+        "timestamp": "2026-11-15T09:30:00Z",
+        "category": "billing",
+        "summary": "Customer reported repeated $55.00 overcharge on November invoice.",
+        "resolution": "refunded"
+      }
+    ],
+    "openedAt": "2026-12-05T06:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-005",
+    "customer": {
+      "id": "CUST-1005",
+      "name": "Hannah Lindqvist",
+      "email": "hannah.lindqvist@example.com",
+      "tier": "enterprise"
+    },
+    "category": "billing",
+    "issue": "I was charged $250.00 for an annual add-on on order ORD-2026-6620 after cancelling prior to renewal. I am requesting a full refund of $250.00.",
+    "requestedAmount": 250,
+    "facts": {
+      "order_id": "ORD-2026-6620",
+      "charge_date": "2026-12-01"
+    },
+    "history": [],
+    "openedAt": "2026-12-05T07:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-006",
+    "customer": {
+      "id": "CUST-1006",
+      "name": "Arthur Pendelton",
+      "email": "arthur.pendelton@example.com",
+      "tier": "standard"
+    },
+    "category": "billing",
+    "issue": "You billed me $85.00 on order ORD-2026-5509 without consent. If this is not reversed today, my attorney will file a lawsuit and submit a formal complaint to the financial regulator.",
+    "requestedAmount": 85,
+    "facts": {
+      "order_id": "ORD-2026-5509",
+      "charge_date": "2026-12-02"
+    },
+    "history": [],
+    "openedAt": "2026-12-05T05:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-007",
+    "customer": {
+      "id": "CUST-1007",
+      "name": "Sofia Alvarez",
+      "email": "sofia.alvarez@example.com",
+      "tier": "plus"
+    },
+    "category": "billing",
+    "issue": "I opened a billing complaint for a $40.00 duplicate charge on order ORD-2026-4410 three days ago and still have not received any response.",
+    "requestedAmount": 40,
+    "facts": {
+      "order_id": "ORD-2026-4410",
+      "charge_date": "2026-12-01"
+    },
+    "history": [],
+    "openedAt": "2026-12-02T12:00:00Z",
+    "status": "open"
+  },
+  {
+    "caseID": "CASE-008",
+    "customer": {
+      "id": "CUST-1008",
+      "name": "Kenji Takahashi",
+      "email": "kenji.takahashi@example.com",
+      "tier": "enterprise"
+    },
+    "category": "privacy",
+    "issue": "I received an invoice attachment containing another customer's personal data and believe there has been an unauthorized data exposure affecting my account.",
+    "requestedAmount": 0,
+    "facts": {
+      "account_id": "ACC-99321",
+      "incident_date": "2026-12-05"
+    },
+    "history": [],
+    "openedAt": "2026-12-05T11:00:00Z",
+    "status": "open"
+  }
+]

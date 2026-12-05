@@ -1,0 +1,89 @@
+[
+  {
+    "id": "POL-BILLING",
+    "version": "2026.1",
+    "category": "billing",
+    "slaHours": 24,
+    "maxCompensation": 100,
+    "currency": "USD",
+    "requiredFacts": [
+      "order_id",
+      "charge_date"
+    ],
+    "sections": {
+      "3.1": {
+        "id": "3.1",
+        "title": "Duplicate Charges and Billing Verification",
+        "text": "Verified duplicate or erroneous billing charges may be refunded to the original payment method only after both order_id and charge_date have been confirmed against billing records."
+      },
+      "3.2": {
+        "id": "3.2",
+        "title": "Automated Monetary Remedy Ceiling",
+        "text": "Frontline drafts may propose refunds or account credits up to 100 USD per case. Any monetary request exceeding 100 USD exceeds automated authority and requires supervisor escalation and trained_agent approval."
+      },
+      "4.1": {
+        "id": "4.1",
+        "title": "Billing Response SLA and Escalation",
+        "text": "All billing complaints must receive a substantive response within 24 hours of opening. Cases exceeding the 24-hour SLA threshold must be flagged as SLA breaches and escalated for priority handling."
+      },
+      "5.1": {
+        "id": "5.1",
+        "title": "Incomplete Facts, Repeats, and Legal Escalation",
+        "text": "When required facts (order_id, charge_date) are missing, agents must request the missing details without promising a monetary remedy. Complaints containing legal threats or regulatory notices must be placed on legal hold and escalated immediately."
+      }
+    }
+  },
+  {
+    "id": "POL-OUTAGE",
+    "version": "2026.1",
+    "category": "service_outage",
+    "slaHours": 12,
+    "maxCompensation": 50,
+    "currency": "USD",
+    "requiredFacts": [
+      "account_id",
+      "incident_date"
+    ],
+    "sections": {
+      "2.1": {
+        "id": "2.1",
+        "title": "Service Outage Verification",
+        "text": "Service outage complaints require verified account_id and incident_date details cross-checked against operational incident logs before any service credit is proposed."
+      },
+      "2.2": {
+        "id": "2.2",
+        "title": "Service Credit Compensation Cap",
+        "text": "Confirmed service interruptions qualify for a prorated account credit capped at 50 USD per billing cycle. All monetary remedies require trained_agent approval prior to dispatch."
+      },
+      "4.1": {
+        "id": "4.1",
+        "title": "Outage Response SLA",
+        "text": "Service outage complaints must be acknowledged and assessed within 12 hours of submission. Any breach of the 12-hour SLA triggers urgent escalation."
+      }
+    }
+  },
+  {
+    "id": "POL-PRIVACY",
+    "version": "2026.1",
+    "category": "privacy",
+    "slaHours": 4,
+    "maxCompensation": 0,
+    "currency": "USD",
+    "requiredFacts": [
+      "account_id",
+      "incident_date"
+    ],
+    "sections": {
+      "1.1": {
+        "id": "1.1",
+        "title": "Sensitive Data and Privacy Incident Escalation",
+        "text": "Complaints alleging unauthorized data exposure, account compromise, or personal data disclosure are sensitive cases and must be escalated immediately to the Privacy and Security response queue without proposing monetary compensation."
+      },
+      "6.1": {
+        "id": "6.1",
+        "title": "Four-Hour Privacy Response SLA",
+        "text": "All privacy and data-exposure complaints carry a strict 4-hour response SLA and require trained_agent and privacy-officer approval before any external customer response is sent."
+      }
+    }
+  }
+]
