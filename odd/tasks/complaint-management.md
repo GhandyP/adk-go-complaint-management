@@ -1,6 +1,6 @@
 # ODD — 51 Complaint Management
 Objective: Build a policy-aware, human-owned complaint management system in Go using ADK Go v2.2.0 with deterministic guardrails, structured drafts, and approval-gated actions.
-Branch: none (workspace is not a git repo yet; initialize repo/feature branch before first code commit) | Delivery: ask-on-risk (forecast ~1,300 authored lines across 7 work units) | Runner: `go test ./...` (after T1 module bootstrap) | Engram mirror: pending (Engram MCP unavailable in session)
+Branch: `feat/complaint-management` (base `main` at `730ab3d`) | Delivery: ask-on-risk (6 work-unit commits) | Runner: `go test -race ./...` (Go 1.26.5) | Engram mirror: pending (Engram MCP unavailable in session)
 
 ## Specs
 
@@ -76,13 +76,13 @@ Branch: none (workspace is not a git repo yet; initialize repo/feature branch be
 
 ## Tasks
 
-- [ ] **T1** — Bootstrap standalone Go module (`go.mod`) and Clean/Hexagonal package layout (`internal/domain`, `internal/policy`, `internal/service`, `internal/adapters`) | Specs: S1 | Route: inline | Risk: item 5 (environment/dependencies) | Evidence: pending
-- [ ] **T2** — Implement typed domain contracts (`Complaint`, `ComplaintDraft`, `PolicyCitation`, `Remedy`, `Risk`, `Escalation`, `ApprovalRecord`) with validation and canonical draft hashing | Specs: S2 | Route: inline | Risk: none | Evidence: pending
-- [ ] **T3** — Implement deterministic pre-draft guardrail engine (missing facts, legal threats, sensitive cases, abusive language, repeats, SLA breach, compensation limits) and post-draft verifier (citation & remedy enforcement) | Specs: S3, S4 | Route: inline | Risk: item 2 (security/policy enforcement guard) | Evidence: pending
-- [ ] **T4** — Implement ports, fixture-backed read-only `CaseStore`/`PolicyStore`, and `testdata/` fixtures covering all 6 scenarios (abusive language, missing facts, repeated complaint, refund limits, legal threats, SLA breaches) | Specs: S5 | Route: inline | Risk: none | Evidence: pending
-- [ ] **T5** — Implement `ComplaintService` orchestration and trained-agent approval-gated dry-run sender & case-update workflow (anti-TOCTOU hash check, idempotency, audit log) | Specs: S3, S4, S6 | Route: inline | Risk: item 2 (approval gate / access control) | Evidence: pending
-- [ ] **T6** — Implement ADK Go v2.2.0 adapter (case session, read-only `get_case`/`get_policy` tools, gated dry-run tools, structured output) and wire thin `main.go` composition root | Specs: S1, S7 | Route: inline | Risk: item 5 (external SDK integration) | Evidence: pending
-- [ ] **T7** — End-to-end scenario test suite across all 6 fixtures + approval bypass tests + README update reflecting final architecture and usage | Specs: S1-S7 | Route: inline | Risk: none | Evidence: pending
+- [x] **T1** — Bootstrap standalone Go module (`go.mod`) and Clean/Hexagonal package layout (`internal/domain`, `internal/policy`, `internal/service`, `internal/adapters`) | Specs: S1 | Route: inline | Risk: item 5 (environment/dependencies) | Evidence: commit `a51a2bc`, `go test -race ./internal/domain/...` PASS
+- [x] **T2** — Implement typed domain contracts (`Complaint`, `ComplaintDraft`, `PolicyCitation`, `Remedy`, `Risk`, `Escalation`, `ApprovalRecord`) with validation and canonical draft hashing | Specs: S2 | Route: inline | Risk: none | Evidence: commit `a51a2bc`, `go test -race ./internal/domain/...` PASS (100% pass)
+- [x] **T3** — Implement deterministic pre-draft guardrail engine (missing facts, legal threats, sensitive cases, abusive language, repeats, SLA breach, compensation limits) and post-draft verifier (citation & remedy enforcement) | Specs: S3, S4 | Route: delegated (parallel Wave 2, `Policy Engine Writer`) | Risk: item 2 (security/policy enforcement guard) | Evidence: commit `dee5465`, `go test -race ./internal/policy/...` PASS (30/30 subtests)
+- [x] **T4** — Implement ports, fixture-backed read-only `CaseStore`/`PolicyStore`, and `testdata/` fixtures covering all 6 scenarios (abusive language, missing facts, repeated complaint, refund limits, legal threats, SLA breaches) | Specs: S5 | Route: delegated (parallel Wave 2, `Adapters and Fixtures Writer`) | Risk: none | Evidence: commit `11680ac`, `go test -race ./internal/adapters/memory/...` PASS (15/15 subtests)
+- [x] **T5** — Implement `ComplaintService` orchestration and trained-agent approval-gated dry-run sender & case-update workflow (anti-TOCTOU hash check, idempotency, audit log) | Specs: S3, S4, S6 | Route: delegated (parallel Wave 2, `Service and Approval Gate Writer`) | Risk: item 2 (approval gate / access control) | Evidence: commit `1269a08`, `go test -race ./internal/service/...` PASS (15/15 subtests)
+- [x] **T6** — Implement ADK Go v2.2.0 adapter (case session, read-only `get_case`/`get_policy` tools, gated dry-run tools, structured output) and wire thin `main.go` composition root | Specs: S1, S7 | Route: delegated (Wave 3, `ADK Adapter and CLI Writer`) | Risk: item 5 (external SDK integration) | Evidence: commit `503a85a`, `go test -race ./internal/adapters/adk/...` PASS (17/17 subtests), `go build ./...` PASS
+- [x] **T7** — End-to-end scenario test suite across all 6 fixtures + approval bypass tests + README update reflecting final architecture and usage | Specs: S1-S7 | Route: inline | Risk: none | Evidence: `go test -race ./...` PASS across all 6 packages, `go vet ./...` PASS, `go build ./...` PASS (pending independent verifier audit)
 
 ## Log
 
@@ -102,6 +102,12 @@ Branch: none (workspace is not a git repo yet; initialize repo/feature branch be
   3. **Deterministic Pre- & Post-Draft Guardrails (S3, S4):** Enforce SLA breaches, legal/sensitive escalations, missing facts, refund ceilings, and policy-citation existence in pure Go rather than relying on LLM prompt compliance.
   4. **Anti-TOCTOU Approval Gate + Audit Trail (S6):** Bind `ApprovalRecord` to the draft's SHA-256 hash, `PolicyVersion`, and `ApproverRole == "trained_agent"`, with idempotency to block duplicate dry-run sends.
 
-- **L4 (2026-12-05) — Open Questions Before Starting Implementation:**
-  1. Should this workspace be initialized as a standalone Go module (`go mod init github.com/GhandyP/51-complaint-management` + `git init`), or is it meant to be placed back inside `adk-go-enterprise-cookbook`?
-  2. Ready to start executing T1?
+- **L4 (2026-12-05) — User Authorization (verbatim):**
+  > /goal si y crear la mejor implementacion posible con un x 100 de velocidad y con sub agentes en paralelosin perder calidad, elementos y estructuras necesarias
+
+- **L5 (2026-12-05) — Execution Progress & Verification:**
+  - Initialized standalone git repo (`main` baseline `730ab3d`), created branch `feat/complaint-management`, and resolved `google.golang.org/adk/v2@v2.2.0` + `google.golang.org/genai@v1.74.0` 100% offline using cached Go 1.26.5 toolchain.
+  - Executed Wave 2 (`T3`, `T4`, `T5`) in parallel with 3 bounded writers on disjoint edit surfaces (`internal/policy/`, `internal/adapters/memory/` + `testdata/`, `internal/service/service.go` + `service_test.go`); zero conflicts, all tests passed with `-race`.
+  - Executed Wave 3 (`T6`) via bounded writer (`internal/adapters/adk/` + `main.go`) and `T7` inline (`main_test.go` + `README.md`).
+  - Full suite `go test -race ./...`, `go vet ./...`, and `go build ./...` passed across all 6 packages.
+  - Next: Commit T7 and run independent read-only verifier against S1-S7 for high-risk items (item 2 & item 5).
