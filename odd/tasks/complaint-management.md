@@ -111,3 +111,9 @@ Branch: `feat/complaint-management` (base `main` at `730ab3d`) | Delivery: ask-o
   - Executed Wave 3 (`T6`) via bounded writer (`internal/adapters/adk/` + `main.go`) and `T7` inline (`main_test.go` + `README.md`).
   - Full suite `go test -race ./...`, `go vet ./...`, and `go build ./...` passed across all 6 packages.
   - Next: Commit T7 and run independent read-only verifier against S1-S7 for high-risk items (item 2 & item 5).
+
+- **L6 (2026-12-05) — Independent Verifier Audit & S4 Blocker Fix:**
+  - Independent read-only verifier (`1222809e`) returned PASS on S1, S2, S3, S5, S6, S7 and flagged 1 blocker on S4 (`internal/policy/validator.go:108-112`): empty `draft.Escalation.Severity` bypassed the severity downgrade check, and `draft.Escalation.TargetQueue` downgrade/omission was not enforced.
+  - Fixed `validateRisksAndEscalation` to reject empty/downgraded `Escalation.Severity` and empty/downgraded `Escalation.TargetQueue` whenever `assessment.Escalation.Required` is true, and added 3 regression unit tests in `internal/policy/policy_test.go`.
+  - Re-ran `go test -race -count=1 ./...` and `go vet ./...`: PASS across all 6 packages (33/33 subtests in `internal/policy`).
+  - Sent scoped recheck to independent verifier for S4 blocker closure.

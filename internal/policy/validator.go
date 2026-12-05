@@ -106,9 +106,12 @@ func validateRisksAndEscalation(draft domain.ComplaintDraft, assessment domain.P
 		errs = append(errs, errors.New("draft downgraded remedy block: escalation.blockRemedy must be true"))
 	}
 	if assessment.Escalation.Required &&
-		strings.TrimSpace(draft.Escalation.Severity) != "" &&
 		severityRank(draft.Escalation.Severity) < severityRank(assessment.Escalation.Severity) {
 		errs = append(errs, fmt.Errorf("draft downgraded escalation severity from %q to %q", assessment.Escalation.Severity, draft.Escalation.Severity))
+	}
+	if assessment.Escalation.Required &&
+		queueRank(draft.Escalation.TargetQueue) < queueRank(assessment.Escalation.TargetQueue) {
+		errs = append(errs, fmt.Errorf("draft downgraded escalation targetQueue from %q to %q", assessment.Escalation.TargetQueue, draft.Escalation.TargetQueue))
 	}
 
 	return errs

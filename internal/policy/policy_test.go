@@ -583,6 +583,48 @@ func TestEngineValidateDraft(t *testing.T) {
 			},
 			wantErrContain: "downgraded escalation severity",
 		},
+		{
+			name: "rejects draft that omits escalation severity on mandatory escalation",
+			setup: func() (domain.ComplaintDraft, domain.Policy, domain.PreDraftAssessment) {
+				pol := basePolicy()
+				comp := baseComplaint(now)
+				comp.Issue = "My lawyer will file a lawsuit."
+				assessment := engine.Evaluate(comp, pol, now)
+				draft := baseDraft(assessment, pol)
+				draft.Remedy = domain.Remedy{Type: domain.RemedyTypeNone, Amount: 0}
+				draft.Escalation.Severity = ""
+				return draft, pol, assessment
+			},
+			wantErrContain: "downgraded escalation severity",
+		},
+		{
+			name: "rejects draft that omits escalation targetQueue on mandatory escalation",
+			setup: func() (domain.ComplaintDraft, domain.Policy, domain.PreDraftAssessment) {
+				pol := basePolicy()
+				comp := baseComplaint(now)
+				comp.Issue = "My lawyer will file a lawsuit."
+				assessment := engine.Evaluate(comp, pol, now)
+				draft := baseDraft(assessment, pol)
+				draft.Remedy = domain.Remedy{Type: domain.RemedyTypeNone, Amount: 0}
+				draft.Escalation.TargetQueue = ""
+				return draft, pol, assessment
+			},
+			wantErrContain: "downgraded escalation targetQueue",
+		},
+		{
+			name: "rejects draft that downgrades escalation targetQueue from legal to case_intake",
+			setup: func() (domain.ComplaintDraft, domain.Policy, domain.PreDraftAssessment) {
+				pol := basePolicy()
+				comp := baseComplaint(now)
+				comp.Issue = "My lawyer will file a lawsuit."
+				assessment := engine.Evaluate(comp, pol, now)
+				draft := baseDraft(assessment, pol)
+				draft.Remedy = domain.Remedy{Type: domain.RemedyTypeNone, Amount: 0}
+				draft.Escalation.TargetQueue = "case_intake"
+				return draft, pol, assessment
+			},
+			wantErrContain: "downgraded escalation targetQueue",
+		},
 	}
 
 	for _, tt := range tests {
